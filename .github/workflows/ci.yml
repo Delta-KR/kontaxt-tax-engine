@@ -35,3 +35,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.command }}
+
+  standard:
+    runs-on: ubuntu-latest
+    name: standard
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -I standards/vadt/참고구현/selftest.py

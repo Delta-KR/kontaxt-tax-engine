@@ -1,0 +1,112 @@
+{
+  "specification": "VADT",
+  "specificationVersion": "1.0.0-draft.2",
+  "packageId": "3f6c1e2a-8b4d-4c7e-9a10-5d2e7f9b1c04",
+  "packageType": "test",
+  "generatedAt": "2030-03-02T10:00:00.000+09:00",
+  "provider": {
+    "name": "예시거래소(가상)",
+    "businessRegistrationNumber": "0000000000",
+    "realNameAccountBank": {
+      "name": "예시은행(가상)",
+      "businessRegistrationNumber": "0000000002"
+    },
+    "basePriceProviderBRNO": "0000000001"
+  },
+  "account": {
+    "pseudonymousId": "Xv2_c6g5fBZSGYSXodqx_k8ihjzFkSFJm8C2g1eSlXU",
+    "idScheme": "HMAC-SHA-256",
+    "keyVersion": "1",
+    "accountSeq": "001"
+  },
+  "period": {
+    "start": "2029-01-01T00:00:00.000+09:00",
+    "end": "2030-01-01T00:00:00.000+09:00"
+  },
+  "conformance": 2,
+  "references": {
+    "ntsAssetCodeTableDate": "2029-01-04",
+    "ntsForms": [
+      {
+        "form": "30-3",
+        "revision": "2026-03-20"
+      },
+      {
+        "form": "30-4",
+        "revision": "2026-03-20"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "assets.csv",
+      "recordType": "assets",
+      "rows": 2,
+      "bytes": 219,
+      "hash": "sha256:b8576a2457fa090de59dcdd08b12974285a3d0e3ab7887372185aef7db58d002"
+    },
+    {
+      "path": "trades.csv",
+      "recordType": "trades",
+      "rows": 5,
+      "bytes": 771,
+      "hash": "sha256:a9b6c327598cdcfae76b9d78cdfce2ae48d72f09e9a2c375d16a25d1e951c9da"
+    },
+    {
+      "path": "krw_transfers.csv",
+      "recordType": "krw_transfers",
+      "rows": 2,
+      "bytes": 253,
+      "hash": "sha256:42a78c9adc337646635b4a29b34139104a882a162f897475ef3283c2381e1866"
+    },
+    {
+      "path": "asset_transfers.csv",
+      "recordType": "asset_transfers",
+      "rows": 2,
+      "bytes": 580,
+      "hash": "sha256:6cb236bf3276c1294d762934bb31b03f34af6803c73c623a08dbd35d706e7961"
+    },
+    {
+      "path": "other_changes.csv",
+      "recordType": "other_changes",
+      "rows": 4,
+      "bytes": 575,
+      "hash": "sha256:259df62cb0840641370211d17355b7afc0e9c9c1532e9c6659268de8326eca7b"
+    },
+    {
+      "path": "balances.csv",
+      "recordType": "balances",
+      "rows": 6,
+      "bytes": 302,
+      "hash": "sha256:613333d9696bb3773e87fccdbba95b5b0c84a1cd3f510d5294418e112726debf"
+    },
+    {
+      "path": "tax_statement.csv",
+      "recordType": "tax_statement",
+      "rows": 15,
+      "bytes": 3315,
+      "hash": "sha256:bacfbc0f0014494b0eccd80ff0e480408a752575d70cd6157f25d97830cf66de"
+    },
+    {
+      "path": "annual_summary.csv",
+      "recordType": "annual_summary",
+      "rows": 2,
+      "bytes": 1080,
+      "hash": "sha256:342c2279a27e7a888e8f75a04ac1ec8c5896e34a5ac9c301fc2685aad4d81d2d"
+    },
+    {
+      "path": "opening_holdings.csv",
+      "recordType": "opening_holdings",
+      "rows": 2,
+      "bytes": 465,
+      "hash": "sha256:82b456d7e599ec7911ce9b5b042e931da5b6b13677e063ffc6846a3cfacee8f6"
+    }
+  ],
+  "balanceSnapshots": [
+    "2029-01-01T00:00:00.000+09:00",
+    "2030-01-01T00:00:00.000+09:00"
+  ],
+  "delivery": {
+    "method": "download"
+  }
+}

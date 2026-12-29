@@ -1,0 +1,433 @@
+{
+  "$comment": "이 파일의 이용 조건은 이용조건-v1-초안2.md를 따릅니다(© 2026 Kontaxt, CC BY-ND 4.0과 구현을 위한 추가 허락).",
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "name": "annual_summary",
+  "title": "연간 집계",
+  "description": "별지 제30호의4서식 가상자산거래집계표의 행에 대응하는 값을 이 계정의 거래명세 행과 원천 기록으로 표 3에 따라 계산하여 적는다. 이용자가 이 제공자에 계정을 하나만 두었으면 제출한 집계표 행과 같고, 둘 이상이면 다를 수 있다(9.5, 부속서 D.5 19)). 단가 열은 이 계정의 기록만으로 계산한 값이며 거주자별 총평균법에 따른 신고용 단가가 아니다.",
+  "fields": [
+    {
+      "name": "대상연도",
+      "title": "대상연도",
+      "type": "string",
+      "description": "집계 대상 연도.",
+      "x-key": "year",
+      "x-level": "M",
+      "x-domain": "연도",
+      "constraints": {
+        "required": true,
+        "pattern": "[0-9]{4}"
+      },
+      "x-nts": "①"
+    },
+    {
+      "name": "자산ID",
+      "title": "자산ID",
+      "type": "string",
+      "description": "가상자산의 자산ID.",
+      "x-key": "asset_id",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "자산코드",
+      "title": "자산코드",
+      "type": "string",
+      "description": "국세청 가상자산 코드.",
+      "x-key": "asset_nts_code",
+      "x-level": "M",
+      "x-domain": "국세청자산코드",
+      "constraints": {
+        "required": true,
+        "pattern": "[0-9]{6}"
+      },
+      "x-nts": "⑪ 코드"
+    },
+    {
+      "name": "자산심볼",
+      "title": "자산심볼",
+      "type": "string",
+      "description": "가상자산의 심볼.",
+      "x-key": "symbol",
+      "x-level": "M",
+      "x-domain": "자산심볼",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{0,31}"
+      },
+      "x-nts": "⑪ 심볼"
+    },
+    {
+      "name": "양도등수량",
+      "title": "양도등수량",
+      "type": "string",
+      "description": "거래유형 01, 03 행의 거래수량 합계.",
+      "x-key": "disposal_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑫ 수량"
+    },
+    {
+      "name": "양도등가액",
+      "title": "양도등가액",
+      "type": "string",
+      "description": "거래유형 01, 03 행의 양도등거래가액 합계(원 미만 버림).",
+      "x-key": "disposal_amount",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑫ 가액"
+    },
+    {
+      "name": "양도등수수료",
+      "title": "양도등수수료",
+      "type": "string",
+      "description": "거래유형 01, 03 행의 양도등수수료 합계(원 미만 버림).",
+      "x-key": "disposal_fee",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑫ 수수료"
+    },
+    {
+      "name": "취득등수량",
+      "title": "취득등수량",
+      "type": "string",
+      "description": "거래유형 02, 04, 99 행의 거래수량 합계.",
+      "x-key": "acquisition_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑬ 수량"
+    },
+    {
+      "name": "취득등가액",
+      "title": "취득등가액",
+      "type": "string",
+      "description": "거래유형 02, 04, 99 행의 취득등거래가액 합계(원 미만 버림).",
+      "x-key": "acquisition_amount",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑬ 가액"
+    },
+    {
+      "name": "취득등수수료",
+      "title": "취득등수수료",
+      "type": "string",
+      "description": "거래유형 02, 04, 99 행의 취득등수수료 합계(원 미만 버림).",
+      "x-key": "acquisition_fee",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑬ 수수료"
+    },
+    {
+      "name": "이전상속수량",
+      "title": "이전상속수량",
+      "type": "string",
+      "description": "거래유형 08 행의 거래수량 합계.",
+      "x-key": "transfer_out_inherit_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭ 상속"
+    },
+    {
+      "name": "이전상속외수량",
+      "title": "이전상속외수량",
+      "type": "string",
+      "description": "거래유형 06 행의 거래수량 합계.",
+      "x-key": "transfer_out_other_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭ 상속 외"
+    },
+    {
+      "name": "이전합계수량",
+      "title": "이전합계수량",
+      "type": "string",
+      "description": "이전상속수량과 이전상속외수량의 합.",
+      "x-key": "transfer_out_total_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭ 합계"
+    },
+    {
+      "name": "인입상속수량",
+      "title": "인입상속수량",
+      "type": "string",
+      "description": "거래유형 09 행의 거래수량 합계.",
+      "x-key": "transfer_in_inherit_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑮ 상속"
+    },
+    {
+      "name": "인입상속외수량",
+      "title": "인입상속외수량",
+      "type": "string",
+      "description": "거래유형 07 행의 거래수량 합계.",
+      "x-key": "transfer_in_other_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑮ 상속 외"
+    },
+    {
+      "name": "인입합계수량",
+      "title": "인입합계수량",
+      "type": "string",
+      "description": "인입상속수량과 인입상속외수량의 합.",
+      "x-key": "transfer_in_total_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑮ 합계"
+    },
+    {
+      "name": "대여수량",
+      "title": "대여수량",
+      "type": "string",
+      "description": "가상자산으로 받은 대여 대가(거래유형 05) 행의 거래수량 합계.",
+      "x-key": "lending_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑯ 수량"
+    },
+    {
+      "name": "대여가액",
+      "title": "대여가액",
+      "type": "string",
+      "description": "거래유형 05 행의 양도등거래가액 합계(원 미만 버림). 금전으로 받은 대여 대가는 관련자산의 행에 합친다.",
+      "x-key": "lending_amount",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑯ 가액"
+    },
+    {
+      "name": "대여수수료",
+      "title": "대여수수료",
+      "type": "string",
+      "description": "거래유형 05 행의 양도등수수료 합계(원 미만 버림).",
+      "x-key": "lending_fee",
+      "x-level": "M",
+      "x-domain": "원정수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})"
+      },
+      "x-nts": "⑯ 수수료"
+    },
+    {
+      "name": "기초재고수량",
+      "title": "기초재고수량",
+      "type": "string",
+      "description": "대상연도 1월 1일 0시의 잔고.",
+      "x-key": "opening_qty",
+      "x-level": "M",
+      "x-domain": "부호십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "-?(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑱ 수량"
+    },
+    {
+      "name": "기초재고단가(거래소집계)",
+      "title": "기초재고단가(거래소집계)",
+      "type": "string",
+      "description": "기초재고의 단위당 취득가액. 이 계정의 기록만으로 정한 값이며 신고용이 아니다.",
+      "x-key": "opening_unit_cost_provider",
+      "x-level": "C",
+      "x-domain": "십진수",
+      "constraints": {
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-condition": "기초재고수량이 0 이하이면 비워야 한다. 0보다 크면 적어야 하며, 2029년이면 기준일 보유분의 적용단가가 빈 경우에만, 2030년 이후이면 전년도 기말재고단가가 빈 경우에만 비워도 된다(9.5).",
+      "x-nts": "⑱ 단위당 취득가액"
+    },
+    {
+      "name": "기초재고수정여부",
+      "title": "기초재고수정여부",
+      "type": "string",
+      "description": "이용자가 기초재고 단위당 취득가액을 고쳤는지 여부.",
+      "x-key": "opening_user_modified",
+      "x-level": "M",
+      "x-domain": "코드(여부)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Y",
+          "N"
+        ]
+      },
+      "x-nts": "⑱ 수정여부"
+    },
+    {
+      "name": "증가수량",
+      "title": "증가수량",
+      "type": "string",
+      "description": "취득등수량과 인입합계수량의 합.",
+      "x-key": "increase_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑲ 수량"
+    },
+    {
+      "name": "증가단가(거래소집계)",
+      "title": "증가단가(거래소집계)",
+      "type": "string",
+      "description": "취득등가액을 증가수량으로 나눈 값(7.5 d)에 따라 버림). 신고용이 아니다.",
+      "x-key": "increase_unit_cost_provider",
+      "x-level": "C",
+      "x-domain": "십진수",
+      "constraints": {
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-condition": "증가수량이 0보다 크면 적어야 하며 0이면 비워야 한다.",
+      "x-nts": "⑲ 단위당 취득가액"
+    },
+    {
+      "name": "감소수량",
+      "title": "감소수량",
+      "type": "string",
+      "description": "양도등수량과 이전합계수량의 합.",
+      "x-key": "decrease_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑳ 수량"
+    },
+    {
+      "name": "기타증가수량",
+      "title": "기타증가수량",
+      "type": "string",
+      "description": "표 3에 따라 원천 기록마다 구한 차이(원천 기록의 증감 - 그 기록을 가리키는 거래명세 행의 수량 효과) 가운데 양수인 것의 합계. 없으면 0.",
+      "x-key": "other_increase_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "기타감소수량",
+      "title": "기타감소수량",
+      "type": "string",
+      "description": "표 3에 따라 원천 기록마다 구한 차이 가운데 음수인 것의 절댓값 합계. 없으면 0.",
+      "x-key": "other_decrease_qty",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "기말재고수량",
+      "title": "기말재고수량",
+      "type": "string",
+      "description": "다음 해 1월 1일 0시의 잔고. 기초재고수량 + 증가수량 - 감소수량 + 기타증가수량 - 기타감소수량과 같다.",
+      "x-key": "closing_qty",
+      "x-level": "M",
+      "x-domain": "부호십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "-?(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "㉑ 수량"
+    },
+    {
+      "name": "기말재고단가(거래소집계)",
+      "title": "기말재고단가(거래소집계)",
+      "type": "string",
+      "description": "(기초재고수량 × 기초재고단가 + 취득등가액) ÷ (기초재고수량 + 증가수량)으로 계산한 단위당 취득가액(기초재고수량이 0 이하이면 두 곳 모두 0으로 본다. 7.5 d)에 따라 버림). 신고용이 아니다.",
+      "x-key": "closing_unit_cost_provider",
+      "x-level": "C",
+      "x-domain": "십진수",
+      "constraints": {
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-condition": "분모가 0이면 비워야 한다. 기초재고수량이 0보다 크고 기초재고단가가 비어 있으면 비워도 된다. 그 밖에는 적어야 한다.",
+      "x-nts": "㉑ 단위당 취득가액"
+    }
+  ],
+  "primaryKey": [
+    "대상연도",
+    "자산ID"
+  ],
+  "missingValues": [
+    ""
+  ],
+  "x-file": "annual_summary.csv",
+  "x-conformance": 2,
+  "x-sort": [
+    "대상연도",
+    "자산ID"
+  ],
+  "x-specification": "VADT",
+  "x-specification-version": "1.0.0-draft.2"
+}

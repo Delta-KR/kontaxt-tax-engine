@@ -1,0 +1,261 @@
+{
+  "$comment": "이 파일의 이용 조건은 이용조건-v1-초안2.md를 따릅니다(© 2026 Kontaxt, CC BY-ND 4.0과 구현을 위한 추가 허락).",
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "name": "other_changes",
+  "title": "그 밖의 잔고 변동",
+  "description": "체결과 입출금 외의 사유로 생긴 잔고 증감(보상, 대여 대가, 차입, 토큰 전환, 수수료 차감, 입금 취소, 정정 등)을 한 건마다 한 행으로 적는다. 원화 증감도 여기에 적는다.",
+  "fields": [
+    {
+      "name": "변동ID",
+      "title": "변동ID",
+      "type": "string",
+      "description": "잔고 변동 한 건의 고유 식별값.",
+      "x-key": "change_id",
+      "x-level": "M",
+      "x-domain": "식별자",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "반영일시",
+      "title": "반영일시",
+      "type": "string",
+      "description": "이용자 잔고에 반영된 일시.",
+      "x-key": "effective_at",
+      "x-level": "M",
+      "x-domain": "일시",
+      "constraints": {
+        "required": true,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}\\+09:00"
+      },
+      "x-nts": "⑪"
+    },
+    {
+      "name": "장부순번",
+      "title": "장부순번",
+      "type": "string",
+      "description": "제공자 장부가 이 계정의 잔고 변동을 반영한 순서를 나타내는 정수. 원천 기록 네 파일 전체에서 유일하고 반영 순서대로 커지며, 자료 묶음을 다시 만들어도 바뀌지 않는다.",
+      "x-key": "ledger_seq",
+      "x-level": "O",
+      "x-domain": "순번",
+      "constraints": {
+        "pattern": "[1-9][0-9]{0,29}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "변동유형",
+      "title": "변동유형",
+      "type": "string",
+      "description": "잔고 변동의 사유. 표 B.6에서 고른다.",
+      "x-key": "change_type",
+      "x-level": "M",
+      "x-domain": "코드(변동유형)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "스테이킹보상",
+          "에어드랍",
+          "하드포크",
+          "이벤트보상",
+          "대여대가",
+          "수수료환급",
+          "차입",
+          "상환",
+          "차입이자",
+          "토큰전환",
+          "소액전환",
+          "거래지원종료",
+          "수수료",
+          "원천징수",
+          "예치금이용료",
+          "입금취소",
+          "출금반환",
+          "오입금반환",
+          "회복불가차감",
+          "정정",
+          "기타"
+        ]
+      },
+      "x-nts": "⑫(파생)"
+    },
+    {
+      "name": "방향",
+      "title": "방향",
+      "type": "string",
+      "description": "잔고가 늘면 증가, 줄면 감소. 변동유형마다 쓸 수 있는 방향이 정해져 있다.",
+      "x-key": "direction",
+      "x-level": "M",
+      "x-domain": "코드(방향)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "증가",
+          "감소"
+        ]
+      }
+    },
+    {
+      "name": "자산",
+      "title": "자산",
+      "type": "string",
+      "description": "변동한 자산의 자산ID. 원화는 KRW.",
+      "x-key": "asset",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-nts": "⑨"
+    },
+    {
+      "name": "수량",
+      "title": "수량",
+      "type": "string",
+      "description": "잔고가 증감한 수량. 수수료를 빼기 전 값.",
+      "x-key": "quantity",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭"
+    },
+    {
+      "name": "수수료",
+      "title": "수수료",
+      "type": "string",
+      "description": "이 변동에 부과된 수수료(대여 대가에서 뗀 수수료 등). 없으면 0.",
+      "x-key": "fee",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑯ 수수료(파생)"
+    },
+    {
+      "name": "수수료자산",
+      "title": "수수료자산",
+      "type": "string",
+      "description": "수수료를 낸 자산의 자산ID.",
+      "x-key": "fee_asset",
+      "x-level": "C",
+      "x-domain": "자산ID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-condition": "수수료가 0보다 크면 적어야 한다. 수수료가 0이면 비워도 된다."
+    },
+    {
+      "name": "연결ID",
+      "title": "연결ID",
+      "type": "string",
+      "description": "한 사건으로 함께 생긴 여러 행을 묶는 값.",
+      "x-key": "link_id",
+      "x-level": "C",
+      "x-domain": "식별자",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-condition": "표 B.6에서 연결ID가 필요한 변동유형이면 적어야 한다. 금전 대가 한 건을 여러 가상자산으로 나누어 적은 대여대가 행이면 적어야 한다(8.6). 한 사건으로 여러 자산이 함께 증감하면 적는 것이 좋다."
+    },
+    {
+      "name": "원거래",
+      "title": "원거래",
+      "type": "string",
+      "description": "이 변동이 되돌리거나 환급하는 원천 기록. 원천기록종류와 ID를 쌍점으로 잇는다. 예: 가상자산입출금:va-0001.",
+      "x-key": "original_record",
+      "x-level": "C",
+      "x-domain": "원거래",
+      "constraints": {
+        "pattern": "(체결|원화입출금|가상자산입출금|잔고변동):[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-condition": "변동유형이 입금취소 또는 출금반환이면 적어야 한다. 수수료환급이면 적는 것이 좋다."
+    },
+    {
+      "name": "관련자산",
+      "title": "관련자산",
+      "type": "string",
+      "description": "대가가 발생한(대여한) 가상자산의 자산ID. 표 1이 행을 정하지 않은 변동유형에서는 그 기록의 거래명세 행에 쓴 다른 자산을 적어도 된다.",
+      "x-key": "related_asset",
+      "x-level": "C",
+      "x-domain": "자산ID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-condition": "변동유형이 대여대가이고 자산이 KRW이면(금전으로 받은 대여 대가) 적어야 한다. 가상자산으로 받은 대여 대가이면 적는 것이 좋다. 금전 대가 한 건이 여러 가상자산에서 발생하였으면 행을 나누어 적는다(8.6)."
+    },
+    {
+      "name": "TXID",
+      "title": "TXID",
+      "type": "string",
+      "description": "이 변동에 해당하는 블록체인 거래가 있으면 그 고유 식별값.",
+      "x-key": "txid",
+      "x-level": "O",
+      "x-domain": "TXID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9/_][A-Za-z0-9:_./@+=\\-]{0,255}"
+      },
+      "x-nts": "⑬"
+    },
+    {
+      "name": "네트워크",
+      "title": "네트워크",
+      "type": "string",
+      "description": "TXID가 있는 블록체인 네트워크의 이름.",
+      "x-key": "network",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    },
+    {
+      "name": "원화환산가액",
+      "title": "원화환산가액",
+      "type": "string",
+      "description": "제공자가 반영 시점의 시가로 계산해 둔 원화 가액. 참고 값이다.",
+      "x-key": "krw_value",
+      "x-level": "C",
+      "x-domain": "십진수",
+      "constraints": {
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-condition": "변동유형이 소액전환이면 적어야 한다."
+    },
+    {
+      "name": "비고",
+      "title": "비고",
+      "type": "string",
+      "description": "제공자의 설명. 12.1의 정보를 적어서는 안 된다.",
+      "x-key": "note",
+      "x-level": "C",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      },
+      "x-condition": "변동유형이 정정 또는 기타이면 사유를 적어야 한다. 제공자가 사유를 밝히지 않는 변동은 사유와 관계없이 '사유 비공개'라고만 적는다."
+    }
+  ],
+  "primaryKey": [
+    "변동ID"
+  ],
+  "missingValues": [
+    ""
+  ],
+  "x-file": "other_changes.csv",
+  "x-conformance": 1,
+  "x-sort": [
+    "반영일시",
+    "장부순번"
+  ],
+  "x-specification": "VADT",
+  "x-specification-version": "1.0.0-draft.2"
+}

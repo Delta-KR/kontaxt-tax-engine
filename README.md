@@ -20,6 +20,7 @@
 | `lib/report/` | 신고 참고용 PDF, 전체 거래 원장 CSV, 계산 명세 CSV |
 | `docs/design.md` | 계산 순서와 근거 조문 |
 | `docs/examples.md` | 손으로 따라가 볼 수 있는 계산 예제 10건 |
+| `standards/vadt/` | 거래소가 이용자에게 줄 거래내역 세무 자료의 공통 규격(안) VADT. 규격 문서, 스키마, 예시, 검증기 |
 
 ## 빠르게 써 보기
 
@@ -47,6 +48,10 @@ npm run typecheck
 npm test
 ```
 
+## 거래내역 공통 규격(안) VADT
+
+거래소마다 다른 거래내역 파일을 세금 계산에 바로 쓸 수 있게 맞추자고 제안하는 초안입니다. 의견을 받는 단계이며, 국가표준이나 국세청 서식이 아니고 어떤 기관의 승인도 받지 않았습니다. [읽어보기](standards/vadt/읽어보기.md)부터 보세요. 엔진의 파서는 아직 이 규격의 파일을 읽지 않습니다.
+
 ## 알고 써야 할 한계
 
 - 거주자 개인만 지원합니다. 비거주자 신고는 계산하지 않습니다.
@@ -60,6 +65,8 @@ npm test
 Copyright © 2026 Kontaxt.
 
 [GNU Affero General Public License v3.0 또는 그 이후 버전](LICENSE)으로 공개합니다. 누구나 쓰고 고칠 수 있지만, 고친 버전을 배포하거나 온라인 서비스로 제공하면 그 이용자에게 고친 코드도 같은 조건으로 공개해야 합니다.
+
+`standards/vadt/`는 AGPL이 아니라 따로 정한 [이용조건](standards/vadt/이용조건-v1-초안2.md)을 따릅니다. 규격 문서와 스키마는 CC BY-ND 4.0과 구현을 위한 추가 허락, 참고 구현은 Apache License 2.0입니다.
 
 Kontaxt 이름과 로고는 이 라이선스로 허락하지 않습니다. 고친 버전은 다른 이름으로 운영해 주세요. 다른 사람의 권리가 있는 것은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었습니다.
 

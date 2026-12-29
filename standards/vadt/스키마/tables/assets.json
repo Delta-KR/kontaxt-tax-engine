@@ -1,0 +1,137 @@
+{
+  "$comment": "이 파일의 이용 조건은 이용조건-v1-초안2.md를 따릅니다(© 2026 Kontaxt, CC BY-ND 4.0과 구현을 위한 추가 허락).",
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "name": "assets",
+  "title": "자산 목록",
+  "description": "자료 묶음에 나오는 가상자산마다 한 행을 적는다. 다른 파일의 자산 칸에는 이 파일의 자산ID를 적으며, 원화는 예약값 KRW로 적고 이 파일에는 적지 않는다.",
+  "fields": [
+    {
+      "name": "자산ID",
+      "title": "자산ID",
+      "type": "string",
+      "description": "제공자가 가상자산마다 정한 식별값. 같은 가상자산이면 심볼이 바뀌거나 자료 묶음을 다시 만들어도 바뀌지 않는다. 화면 심볼이 다른 가상자산과 겹치지 않으면 심볼을 그대로 써도 되며, 나중에 심볼이 바뀌어도 자산ID는 바꾸지 않는다.",
+      "x-key": "asset_id",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      }
+    },
+    {
+      "name": "자산심볼",
+      "title": "자산심볼",
+      "type": "string",
+      "description": "대상 기간 끝에 제공자 화면에 표시하는 심볼.",
+      "x-key": "symbol",
+      "x-level": "M",
+      "x-domain": "자산심볼",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{0,31}"
+      },
+      "x-nts": "⑨ 심볼"
+    },
+    {
+      "name": "자산명",
+      "title": "자산명",
+      "type": "string",
+      "description": "가상자산의 정식 명칭.",
+      "x-key": "name",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    },
+    {
+      "name": "국세청자산코드",
+      "title": "국세청자산코드",
+      "type": "string",
+      "description": "대상 기간 끝의 국세청 가상자산 코드. 코드표에 없는 가상자산은 999999.",
+      "x-key": "nts_code",
+      "x-level": "C",
+      "x-domain": "국세청자산코드",
+      "constraints": {
+        "pattern": "[0-9]{6}"
+      },
+      "x-condition": "적합 등급 2이면 적어야 한다.",
+      "x-nts": "⑨ 코드"
+    },
+    {
+      "name": "네트워크",
+      "title": "네트워크",
+      "type": "string",
+      "description": "가상자산이 발행된 블록체인 네트워크의 이름. 체인 식별자(예: CAIP-2 형식)를 쓰는 것이 좋다.",
+      "x-key": "network",
+      "x-level": "C",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      },
+      "x-condition": "국세청자산코드가 999999이거나, 같은 심볼의 가상자산을 네트워크별로 따로 관리하면 적어야 한다."
+    },
+    {
+      "name": "컨트랙트",
+      "title": "컨트랙트",
+      "type": "string",
+      "description": "토큰 컨트랙트 주소나 발행 식별값. 네트워크의 기본 자산이면 native. 이용자의 가상자산주소가 아니다.",
+      "x-key": "contract",
+      "x-level": "C",
+      "x-domain": "컨트랙트",
+      "constraints": {
+        "pattern": "[A-Za-z0-9/_][A-Za-z0-9:_./@+=\\-]{0,255}"
+      },
+      "x-condition": "네트워크를 적어야 하는 경우에는 적어야 한다."
+    },
+    {
+      "name": "DTI",
+      "title": "DTI",
+      "type": "string",
+      "description": "ISO 24165에 따른 디지털 토큰 식별자.",
+      "x-key": "dti",
+      "x-level": "O",
+      "x-domain": "DTI",
+      "constraints": {
+        "pattern": "[0-9A-Z]{9}"
+      }
+    },
+    {
+      "name": "소수자릿수",
+      "title": "소수자릿수",
+      "type": "string",
+      "description": "제공자가 수량을 기록하는 최소 단위의 소수 자릿수.",
+      "x-key": "decimals",
+      "x-level": "O",
+      "x-domain": "소수자릿수",
+      "constraints": {
+        "pattern": "(0|[1-9]|[12][0-9]|30)"
+      }
+    },
+    {
+      "name": "이전심볼",
+      "title": "이전심볼",
+      "type": "string",
+      "description": "이 가상자산이 전에 쓴 심볼과 그 심볼을 쓴 마지막 날을 심볼@YYYY-MM-DD 꼴로 적고 둘 이상이면 세미콜론으로 잇는다. 예: OLD@2029-06-01.",
+      "x-key": "previous_symbols",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    }
+  ],
+  "primaryKey": [
+    "자산ID"
+  ],
+  "missingValues": [
+    ""
+  ],
+  "x-file": "assets.csv",
+  "x-conformance": 1,
+  "x-sort": [
+    "자산ID"
+  ],
+  "x-specification": "VADT",
+  "x-specification-version": "1.0.0-draft.2"
+}

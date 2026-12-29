@@ -1,0 +1,214 @@
+{
+  "$comment": "이 파일의 이용 조건은 이용조건-v1-초안2.md를 따릅니다(© 2026 Kontaxt, CC BY-ND 4.0과 구현을 위한 추가 허락).",
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "name": "trades",
+  "title": "체결",
+  "description": "현물 마켓에서 확정된 체결을 한 건마다 한 행으로 적는다. 부분 체결은 각각 한 행이다.",
+  "fields": [
+    {
+      "name": "체결ID",
+      "title": "체결ID",
+      "type": "string",
+      "description": "체결 한 건의 고유 식별값. 자료 묶음을 다시 만들어도 바뀌지 않는다.",
+      "x-key": "trade_id",
+      "x-level": "M",
+      "x-domain": "식별자",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "주문ID",
+      "title": "주문ID",
+      "type": "string",
+      "description": "체결이 속한 주문의 식별값.",
+      "x-key": "order_id",
+      "x-level": "C",
+      "x-domain": "식별자",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-condition": "제공자가 주문 식별값을 관리하면 적어야 한다.",
+      "x-nts": "보완"
+    },
+    {
+      "name": "체결일시",
+      "title": "체결일시",
+      "type": "string",
+      "description": "체결이 확정된 일시. 주문을 접수한 일시가 아니다.",
+      "x-key": "executed_at",
+      "x-level": "M",
+      "x-domain": "일시",
+      "constraints": {
+        "required": true,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}\\+09:00"
+      },
+      "x-nts": "⑪"
+    },
+    {
+      "name": "장부순번",
+      "title": "장부순번",
+      "type": "string",
+      "description": "제공자 장부가 이 계정의 잔고 변동을 반영한 순서를 나타내는 정수. 원천 기록 네 파일 전체에서 유일하고 반영 순서대로 커지며, 자료 묶음을 다시 만들어도 바뀌지 않는다.",
+      "x-key": "ledger_seq",
+      "x-level": "O",
+      "x-domain": "순번",
+      "constraints": {
+        "pattern": "[1-9][0-9]{0,29}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "자산",
+      "title": "자산",
+      "type": "string",
+      "description": "매매 대상 자산(예: BTC/KRW 마켓의 BTC)의 자산ID.",
+      "x-key": "asset",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-nts": "⑨"
+    },
+    {
+      "name": "결제자산",
+      "title": "결제자산",
+      "type": "string",
+      "description": "가격을 표시하고 대금을 치르는 자산의 자산ID. 원화는 KRW.",
+      "x-key": "quote_asset",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      }
+    },
+    {
+      "name": "매매구분",
+      "title": "매매구분",
+      "type": "string",
+      "description": "자산을 받고 결제자산을 냈으면 매수, 자산을 내고 결제자산을 받았으면 매도.",
+      "x-key": "side",
+      "x-level": "M",
+      "x-domain": "코드(매매구분)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "매수",
+          "매도"
+        ]
+      },
+      "x-nts": "⑫(파생)"
+    },
+    {
+      "name": "체결수량",
+      "title": "체결수량",
+      "type": "string",
+      "description": "체결된 자산 수량. 수수료를 빼기 전 값.",
+      "x-key": "quantity",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭"
+    },
+    {
+      "name": "체결가격",
+      "title": "체결가격",
+      "type": "string",
+      "description": "결제자산으로 나타낸 자산 1단위의 가격.",
+      "x-key": "price",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      }
+    },
+    {
+      "name": "체결금액",
+      "title": "체결금액",
+      "type": "string",
+      "description": "수수료를 반영하기 전의 결제자산 금액으로 제공자 장부에 기록된 값.",
+      "x-key": "amount",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      }
+    },
+    {
+      "name": "정산금액",
+      "title": "정산금액",
+      "type": "string",
+      "description": "이 체결로 결제자산 잔고가 실제로 증감한 금액. 수수료를 결제자산으로 냈으면 수수료를 포함한다. 수수료 환급은 포함하지 않는다.",
+      "x-key": "settled_amount",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      }
+    },
+    {
+      "name": "수수료",
+      "title": "수수료",
+      "type": "string",
+      "description": "이 체결에 부과된 수수료. 없으면 0.",
+      "x-key": "fee",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑯·⑰ 수수료(파생)"
+    },
+    {
+      "name": "수수료자산",
+      "title": "수수료자산",
+      "type": "string",
+      "description": "수수료를 낸 자산의 자산ID.",
+      "x-key": "fee_asset",
+      "x-level": "C",
+      "x-domain": "자산ID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-condition": "수수료가 0보다 크면 적어야 한다. 수수료가 0이면 비워도 된다."
+    },
+    {
+      "name": "비고",
+      "title": "비고",
+      "type": "string",
+      "description": "제공자의 설명. 12.1의 정보를 적어서는 안 된다.",
+      "x-key": "note",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    }
+  ],
+  "primaryKey": [
+    "체결ID"
+  ],
+  "missingValues": [
+    ""
+  ],
+  "x-file": "trades.csv",
+  "x-conformance": 1,
+  "x-sort": [
+    "체결일시",
+    "장부순번"
+  ],
+  "x-specification": "VADT",
+  "x-specification-version": "1.0.0-draft.2"
+}

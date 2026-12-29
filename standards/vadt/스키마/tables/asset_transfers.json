@@ -1,0 +1,234 @@
+{
+  "$comment": "이 파일의 이용 조건은 이용조건-v1-초안2.md를 따릅니다(© 2026 Kontaxt, CC BY-ND 4.0과 구현을 위한 추가 허락).",
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "name": "asset_transfers",
+  "title": "가상자산 입출금",
+  "description": "다른 가상자산주소 또는 같은 제공자의 다른 계정과 주고받은 가상자산 입금 또는 출금 한 건마다 한 행을 적는다. 가상자산주소와 거래상대방 인적사항은 적지 않는다.",
+  "fields": [
+    {
+      "name": "입출금ID",
+      "title": "입출금ID",
+      "type": "string",
+      "description": "입금 또는 출금 한 건의 고유 식별값.",
+      "x-key": "transfer_id",
+      "x-level": "M",
+      "x-domain": "식별자",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "완료일시",
+      "title": "완료일시",
+      "type": "string",
+      "description": "이용자 잔고에 반영된 일시.",
+      "x-key": "completed_at",
+      "x-level": "M",
+      "x-domain": "일시",
+      "constraints": {
+        "required": true,
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}\\+09:00"
+      },
+      "x-nts": "⑪"
+    },
+    {
+      "name": "장부순번",
+      "title": "장부순번",
+      "type": "string",
+      "description": "제공자 장부가 이 계정의 잔고 변동을 반영한 순서를 나타내는 정수. 원천 기록 네 파일 전체에서 유일하고 반영 순서대로 커지며, 자료 묶음을 다시 만들어도 바뀌지 않는다.",
+      "x-key": "ledger_seq",
+      "x-level": "O",
+      "x-domain": "순번",
+      "constraints": {
+        "pattern": "[1-9][0-9]{0,29}"
+      },
+      "x-nts": "보완"
+    },
+    {
+      "name": "구분",
+      "title": "구분",
+      "type": "string",
+      "description": "입금, 출금, 상속입금, 상속출금 가운데 하나.",
+      "x-key": "direction",
+      "x-level": "M",
+      "x-domain": "코드(가상자산입출금구분)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "입금",
+          "출금",
+          "상속입금",
+          "상속출금"
+        ]
+      },
+      "x-nts": "⑫(파생)"
+    },
+    {
+      "name": "자산",
+      "title": "자산",
+      "type": "string",
+      "description": "옮긴 가상자산의 자산ID.",
+      "x-key": "asset",
+      "x-level": "M",
+      "x-domain": "자산ID",
+      "constraints": {
+        "required": true,
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-nts": "⑨"
+    },
+    {
+      "name": "네트워크",
+      "title": "네트워크",
+      "type": "string",
+      "description": "전송에 쓴 블록체인 네트워크의 이름. 제공자 화면 표기를 따른다.",
+      "x-key": "network",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    },
+    {
+      "name": "수량",
+      "title": "수량",
+      "type": "string",
+      "description": "실제로 옮긴 수량. 수수료는 포함하지 않는다.",
+      "x-key": "quantity",
+      "x-level": "M",
+      "x-domain": "양의십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      },
+      "x-nts": "⑭"
+    },
+    {
+      "name": "수수료",
+      "title": "수수료",
+      "type": "string",
+      "description": "이 입금 또는 출금에 부과된 수수료. 없으면 0.",
+      "x-key": "fee",
+      "x-level": "M",
+      "x-domain": "십진수",
+      "constraints": {
+        "required": true,
+        "pattern": "(0|[1-9][0-9]{0,29})(\\.[0-9]{1,30})?"
+      }
+    },
+    {
+      "name": "수수료자산",
+      "title": "수수료자산",
+      "type": "string",
+      "description": "수수료를 낸 자산의 자산ID.",
+      "x-key": "fee_asset",
+      "x-level": "C",
+      "x-domain": "자산ID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9][A-Za-z0-9._:\\-]{0,63}"
+      },
+      "x-condition": "수수료가 0보다 크면 적어야 한다. 수수료가 0이면 비워도 된다."
+    },
+    {
+      "name": "전송경로",
+      "title": "전송경로",
+      "type": "string",
+      "description": "블록체인 거래로 옮겼으면 블록체인, 같은 제공자의 계정 사이에서 장부 기록만으로 옮겼으면 내부.",
+      "x-key": "route",
+      "x-level": "M",
+      "x-domain": "코드(전송경로)",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "블록체인",
+          "내부"
+        ]
+      }
+    },
+    {
+      "name": "TXID",
+      "title": "TXID",
+      "type": "string",
+      "description": "블록체인 거래의 고유 식별값. 탐색기 표기를 그대로 적되 16진수는 소문자로 적는 것이 좋다.",
+      "x-key": "txid",
+      "x-level": "C",
+      "x-domain": "TXID",
+      "constraints": {
+        "pattern": "[A-Za-z0-9/_][A-Za-z0-9:_./@+=\\-]{0,255}"
+      },
+      "x-condition": "전송경로가 블록체인이면 적어야 하며 내부이면 비워야 한다.",
+      "x-nts": "⑬"
+    },
+    {
+      "name": "상대방구분",
+      "title": "상대방구분",
+      "type": "string",
+      "description": "보낸 곳 또는 받은 곳의 종류.",
+      "x-key": "counterparty_type",
+      "x-level": "O",
+      "x-domain": "코드(상대방구분)",
+      "constraints": {
+        "enum": [
+          "같은사업자",
+          "다른사업자",
+          "개인지갑",
+          "확인불가"
+        ]
+      },
+      "x-nts": "⑱ 대체"
+    },
+    {
+      "name": "상대사업자",
+      "title": "상대사업자",
+      "type": "string",
+      "description": "이용자가 출금할 곳으로 정한 가상자산사업자 또는 이용자 본인 명의 계정에서 입금이 들어온 가상자산사업자의 상호.",
+      "x-key": "counterparty_vasp",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      },
+      "x-condition": "상대방구분이 다른사업자일 때만 적어도 되며 그 밖에는 비워야 한다."
+    },
+    {
+      "name": "요청일시",
+      "title": "요청일시",
+      "type": "string",
+      "description": "이용자가 입금 또는 출금을 요청한 일시.",
+      "x-key": "requested_at",
+      "x-level": "O",
+      "x-domain": "일시",
+      "constraints": {
+        "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}\\+09:00"
+      }
+    },
+    {
+      "name": "비고",
+      "title": "비고",
+      "type": "string",
+      "description": "제공자의 설명. 12.1의 정보를 적어서는 안 된다.",
+      "x-key": "note",
+      "x-level": "O",
+      "x-domain": "텍스트",
+      "constraints": {
+        "pattern": "[^=+\\-@＝＋－＠\t\r\n    -   　  ][^\r\n  ]{0,199}"
+      }
+    }
+  ],
+  "primaryKey": [
+    "입출금ID"
+  ],
+  "missingValues": [
+    ""
+  ],
+  "x-file": "asset_transfers.csv",
+  "x-conformance": 1,
+  "x-sort": [
+    "완료일시",
+    "장부순번"
+  ],
+  "x-specification": "VADT",
+  "x-specification-version": "1.0.0-draft.2"
+}
