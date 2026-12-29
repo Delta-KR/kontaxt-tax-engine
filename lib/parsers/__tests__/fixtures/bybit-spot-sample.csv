@@ -1,0 +1,4 @@
+Spot Pairs,Order Type,Direction,feeCoin,ExecFeeV2,Filled Value,Filled Price,Filled Quantity,Fees,Transaction ID,Order No.,Timestamp (UTC)
+BTCUSDT,Market,SELL,USDT,0.05,680.00,68000.00,0.01,0.68,tx123,ord456,2026-03-15 14:30:00
+ETHUSDT,Limit,BUY,USDT,1.6,1600.25,3200.50,0.5,1.60025,tx124,ord457,2026-04-20 09:15:30
+ETHBTC,Market,SELL,BTC,0.00009,0.094,0.047,2,0.000094,tx125,ord458,2026-05-10 11:00:00

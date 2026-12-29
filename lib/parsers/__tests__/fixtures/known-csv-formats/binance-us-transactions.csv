@@ -1,0 +1,11 @@
+User ID,Time,Category,Operation,Order ID,Transaction ID,Primary Asset,Realized Amount For Primary Asset,Realized Amount for Primary Asset in USD,Base Asset,Realized Amount For Base Asset,Realized Amount For Base Asset In USD,Quote Asset,Realized Amount for Quote Asset,Realized Amount for Quote Asset in USD,Fee Asset,Realized Amount for Fee Asset,Realized Amount for Fee Asset in USD,Payment Method,Withdraw Method,Additional Note
+10000001,2026-09-01T00:00:00,Spot Trading,Buy,600001,700001,,,,BTC,0.01,600,USDT,600,600,BNB,0.0015,0.9,Wallet,,
+10000001,2026-09-01T01:00:00,Spot Trading,Sell,600002,700002,,,,BTC,0.005,305,USDT,305,305,USDT,0.305,0.305,Wallet,,
+10000001,2026-09-02T02:30:00,Spot Trading,Buy,600003,700003,,,,ETH,0.5,1250,USD,1250,1250,ETH,0,0,Wallet,,
+10000001,2026-09-03T03:00:00,Spot Trading,Sell,600004,700004,,,,ETH,0.2,500,BTC,0.008,500,BTC,0.000008,0.5,Wallet,,
+10000001,2026-12-31T23:59:59,Spot Trading,Buy,600005,700005,,,,SOL,3,450,USDT,450,450,SOL,0.003,0.45,Wallet,,
+10000001,2027-01-01T00:00:00,Spot Trading,Sell,600006,700006,,,,SOL,1,151,USDT,151,151,USDT,0.151,0.151,Wallet,,
+10000001,2026-09-04T04:00:00,Spot Trading,Buy,,700007,,,,BTC,0.0001,5.9,USD,5.9,5.9,USD,0.0059,0.0059,Wallet,,
+10000001,2026-08-31T12:00:00,Deposit,Crypto Deposit,,700008,BTC,0.02,1200,,,,,,,,,,Wallet,,
+10000001,2026-09-05T00:00:00,Distribution,Referral Commission,,700009,BNB,0.001,0.6,,,,,,,,,,,,
+10000001,2026-09-06T08:00:00,Quick Buy,Buy,600008,700010,,,,USD,100,100,BTC,0.0016,100,USD,1,1,Card,,

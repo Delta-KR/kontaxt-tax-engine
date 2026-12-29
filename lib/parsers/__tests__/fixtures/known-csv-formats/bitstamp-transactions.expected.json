@@ -1,0 +1,84 @@
+{
+  "userInput": {
+    "accountLabel": "synthetic-main"
+  },
+  "transactions": [
+    {
+      "type": "BUY",
+      "coin": "BTC",
+      "quoteCurrency": "USD",
+      "amount": 0.01,
+      "pricePerUnit": 60000,
+      "total": 600,
+      "fee": 1.5,
+      "feeCurrency": "USD",
+      "date": "2026-09-01T00:00:01.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "BTC",
+      "quoteCurrency": "USD",
+      "amount": 0.005,
+      "pricePerUnit": 61000,
+      "total": 305,
+      "fee": 0.76,
+      "feeCurrency": "USD",
+      "date": "2026-09-01T01:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "ETH",
+      "quoteCurrency": "EUR",
+      "amount": 0.5,
+      "pricePerUnit": 2500,
+      "total": 1250,
+      "fee": 0,
+      "feeCurrency": "EUR",
+      "date": "2026-09-02T02:00:00.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "XRP",
+      "quoteCurrency": "USD",
+      "amount": 100,
+      "pricePerUnit": 0.5,
+      "total": 50,
+      "fee": 0.1,
+      "feeCurrency": "USD",
+      "date": "2026-09-03T03:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "BTC",
+      "quoteCurrency": "USD",
+      "amount": 0.002,
+      "pricePerUnit": 59000,
+      "total": 118,
+      "fee": 0.3,
+      "feeCurrency": "USD",
+      "date": "2026-12-31T23:59:59.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "BTC",
+      "quoteCurrency": "USD",
+      "amount": 0.002,
+      "pricePerUnit": 59500,
+      "total": 119,
+      "fee": 0.3,
+      "feeCurrency": "USD",
+      "date": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "ETH",
+      "quoteCurrency": "USD",
+      "amount": 1,
+      "pricePerUnit": 2400,
+      "total": 2400,
+      "fee": 6,
+      "feeCurrency": "USD",
+      "date": "2026-09-04T04:00:00.000Z"
+    }
+  ]
+}

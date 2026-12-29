@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "ccxtVersion": "4.5.78",
+  "checkedAt": "2026-09-09",
+  "source": "https://github.com/ccxt/ccxt/tree/v4.5.78/ts/src",
+  "scope": "Static direct-call inventory; no live-account, permission, history-completeness or endpoint correctness attestation. Runtime transport enforces hosts and GET/POST only. No arbitrary method, URL, proxy or params from user input.",
+  "providers": [
+    {
+      "exchangeId": "coinbase-exchange",
+      "adapterId": "coinbaseexchange",
+      "apiHosts": ["api.exchange.coinbase.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinbaseexchange.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": ["this.privateGetFills", "this.publicGetProducts"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "gate",
+      "adapterId": "gate",
+      "apiHosts": ["api.gateio.ws"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/gate.ts",
+      "operations": ["publicSpotGetCurrencyPairsCurrencyPair", "privateSpotGetMyTrades"],
+      "directImplicitCalls": [
+        "this.publicSpotGetCurrencyPairsCurrencyPair",
+        "this.privateSpotGetMyTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "mexc",
+      "adapterId": "mexc",
+      "apiHosts": ["api.mexc.com", "www.mexc.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/mexc.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.contractPrivateGetOrderListOrderDeals",
+        "this.spotPrivateGetMyTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "htx",
+      "adapterId": "htx",
+      "apiHosts": ["api.huobi.pro"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/htx.ts",
+      "operations": ["spotPublicGetV1CommonSymbols", "spotPrivateGetV1OrderMatchresults"],
+      "directImplicitCalls": [
+        "this.spotPublicGetV1CommonSymbols",
+        "this.spotPrivateGetV1OrderMatchresults"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "crypto-com-exchange",
+      "adapterId": "cryptocom",
+      "apiHosts": ["api.crypto.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/cryptocom.ts",
+      "operations": ["v1PublicGetPublicGetInstruments", "v1PrivatePostPrivateGetTrades"],
+      "directImplicitCalls": [
+        "this.v1PrivatePostPrivateGetTrades",
+        "this.v1PublicGetPublicGetInstruments"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitfinex",
+      "adapterId": "bitfinex",
+      "apiHosts": ["api-pub.bitfinex.com", "api.bitfinex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitfinex.ts",
+      "operations": ["publicGetConfConfig", "privatePostAuthRInfoUser", "privatePostAuthRPermissions", "privatePostAuthRTradesSymbolHist"],
+      "directImplicitCalls": ["this.publicGetConfConfig", "this.privatePostAuthRInfoUser", "this.privatePostAuthRPermissions", "this.privatePostAuthRTradesSymbolHist"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bingx",
+      "adapterId": "bingx",
+      "apiHosts": ["open-api.bingx.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bingx.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.cswapV1PrivateGetTradeAllFillOrders",
+        "this.spotV1PrivateGetTradeMyTrades",
+        "this.swapV2PrivateGetTradeAllFillOrders"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "lbank",
+      "adapterId": "lbank",
+      "apiHosts": ["api.lbank.info", "lbkperp.lbank.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/lbank.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": ["this.spotPrivatePostTransactionHistory"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitstamp",
+      "adapterId": "bitstamp",
+      "apiHosts": ["www.bitstamp.net"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitstamp.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privatePostUserTransactions",
+        "this.privatePostUserTransactionsPair"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "xt",
+      "adapterId": "xt",
+      "apiHosts": ["api.xt.com", "dapi.xt.com", "fapi.xt.com", "sapi.xt.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/xt.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateInverseGetFutureTradeV1OrderTradeList",
+        "this.privateLinearGetFutureTradeV1OrderTradeList",
+        "this.privateSpotGetTrade"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "tokocrypto",
+      "adapterId": "tokocrypto",
+      "apiHosts": ["api.binance.com", "www.tokocrypto.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/tokocrypto.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetOpenV1OrdersTrades",
+        "this.publicGetOpenV1CommonSymbols"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitflyer",
+      "adapterId": "bitflyer",
+      "apiHosts": ["api.bitflyer.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitflyer.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetGetexecutions",
+        "this.publicGetGetmarkets",
+        "this.publicGetGetmarketsEu",
+        "this.publicGetGetmarketsUsa"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "binance-us",
+      "adapterId": "binanceus",
+      "apiHosts": [
+        "api.binance.com",
+        "api.binance.us",
+        "dapi.binance.com",
+        "eapi.binance.com",
+        "fapi.binance.com",
+        "papi.binance.com",
+        "www.binance.us"
+      ],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/binanceus.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.dapiPrivateGetUserTrades",
+        "this.dapiPublicGetExchangeInfo",
+        "this.eapiPrivateGetUserTrades",
+        "this.eapiPublicGetExchangeInfo",
+        "this.fapiPrivateGetUserTrades",
+        "this.fapiPublicGetExchangeInfo",
+        "this.papiGetCmUserTrades",
+        "this.papiGetMarginMyTrades",
+        "this.papiGetUmUserTrades",
+        "this.privateGetMyTrades",
+        "this.publicGetExchangeInfo",
+        "this.sapiGetEquityMarketExchangeInfo",
+        "this.sapiGetEquityTradeHistory",
+        "this.sapiGetMarginAllPairs",
+        "this.sapiGetMarginIsolatedAllPairs",
+        "this.sapiGetMarginMyTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "gemini",
+      "adapterId": "gemini",
+      "apiHosts": ["api.gemini.com", "docs.gemini.com", "exchange.gemini.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/gemini.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": ["this.privatePostV1Mytrades"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "toobit",
+      "adapterId": "toobit",
+      "apiHosts": ["api.toobit.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/toobit.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.commonGetApiV1ExchangeInfo",
+        "this.privateGetApiV1AccountTrades",
+        "this.privateGetApiV1FuturesUserTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "deepcoin",
+      "adapterId": "deepcoin",
+      "apiHosts": ["api.deepcoin.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/deepcoin.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": ["this.privateGetDeepcoinTradeFills"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "whitebit",
+      "adapterId": "whitebit",
+      "apiHosts": ["whitebit.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/whitebit.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.v4PrivatePostTradeAccountExecutedHistory",
+        "this.v4PublicGetMarkets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "coinex",
+      "adapterId": "coinex",
+      "apiHosts": ["api.coinex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.v2PrivateGetFuturesUserDeals",
+        "this.v2PrivateGetSpotUserDeals"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "weex",
+      "adapterId": "weex",
+      "apiHosts": ["api-contract.weex.com", "api-spot.weex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/weex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.contractGetCapiV3MarketExchangeInfo",
+        "this.contractPrivateGetCapiV3UserTrades",
+        "this.privateGetApiV3MyTrades",
+        "this.publicGetApiV3ExchangeInfo"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "poloniex",
+      "adapterId": "poloniex",
+      "apiHosts": ["api.poloniex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/poloniex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetTrades",
+        "this.swapPrivateGetV3TradeOrderTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bigone",
+      "adapterId": "bigone",
+      "apiHosts": ["big.one"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bigone.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.contractPublicGetSymbols",
+        "this.privateGetTrades",
+        "this.publicGetAssetPairs"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitvavo",
+      "adapterId": "bitvavo",
+      "apiHosts": ["api.bitvavo.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitvavo.ts",
+      "operations": ["loadMarkets", "fetchMyTrades", "privateGetOrder"],
+      "orderEvidenceContract": "https://docs.bitvavo.com/docs/rest-api/get-order/",
+      "orderEvidenceCheckedAt": "2026-09-28",
+      "directImplicitCalls": ["this.privateGetTrades", "this.publicGetMarkets", "this.privateGetOrder"],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "coincheck",
+      "adapterId": "coincheck",
+      "apiHosts": ["coincheck.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coincheck.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetExchangeOrdersTransactionsPagination"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "phemex",
+      "adapterId": "phemex",
+      "apiHosts": ["api.phemex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/phemex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetExchangeOrderTrade",
+        "this.privateGetExchangeOrderV2TradingList",
+        "this.privateGetExchangeSpotOrderTrades",
+        "this.v1GetExchangePublicProducts",
+        "this.v2GetPublicProducts"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "hashkey-global",
+      "adapterId": "hashkey",
+      "apiHosts": ["api-glb.hashkey.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/hashkey.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetApiV1AccountTrades",
+        "this.privateGetApiV1FuturesSubAccountUserTrades",
+        "this.privateGetApiV1FuturesUserTrades",
+        "this.publicGetApiV1ExchangeInfo"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "latoken",
+      "adapterId": "latoken",
+      "apiHosts": ["api.latoken.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/latoken.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetAuthTrade",
+        "this.privateGetAuthTradePairCurrencyQuote",
+        "this.publicGetPair"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "p2b",
+      "adapterId": "p2b",
+      "apiHosts": ["api.p2pb2b.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/p2b.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privatePostAccountMarketDealHistory",
+        "this.publicGetMarkets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitrue",
+      "adapterId": "bitrue",
+      "apiHosts": ["fapi.bitrue.com", "www.bitrue.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitrue.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.dapiV1PublicGetContracts",
+        "this.dapiV2PrivateGetMyTrades",
+        "this.fapiV1PublicGetContracts",
+        "this.fapiV2PrivateGetMyTrades",
+        "this.spotV1PublicGetExchangeInfo",
+        "this.spotV2PrivateGetMyTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "coinone",
+      "adapterId": "coinone",
+      "apiHosts": ["api.coinone.co.kr"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinone.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.v2PrivatePostOrderCompleteOrders",
+        "this.v2PublicGetTickerNewQuoteCurrency"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitso",
+      "adapterId": "bitso",
+      "apiHosts": ["bitso.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitso.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetUserTrades",
+        "this.publicGetAvailableBooks"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitbank",
+      "adapterId": "bitbank",
+      "apiHosts": ["api.bitbank.cc", "public.bitbank.cc"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitbank.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.marketsGetSpotPairs",
+        "this.privateGetUserSpotTradeHistory"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "luno",
+      "adapterId": "luno",
+      "apiHosts": ["api.luno.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/luno.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.exchangeGetMarkets",
+        "this.privateGetListtrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "btse",
+      "adapterId": "btse",
+      "apiHosts": ["api.btse.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/btse.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetFuturesApiV3TradeTradeHistory",
+        "this.privateGetSpotApiV4TradeTradeHistory",
+        "this.publicGetPublicApiMarketV1Markets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "backpack-exchange",
+      "adapterId": "backpack",
+      "apiHosts": ["api.backpack.exchange"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/backpack.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetWapiV1HistoryFills",
+        "this.publicGetApiV1Markets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "btcturk-kripto",
+      "adapterId": "btcturk",
+      "apiHosts": ["api.btcturk.com", "graph-api.btcturk.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/btcturk.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetUsersTransactionsTrade",
+        "this.publicGetServerExchangeinfo"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitmex",
+      "adapterId": "bitmex",
+      "apiHosts": ["www.bitmex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitmex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetExecutionTradeHistory",
+        "this.publicGetInstrumentActive"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bitopro",
+      "adapterId": "bitopro",
+      "apiHosts": ["api.bitopro.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitopro.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetOrdersTradesPair",
+        "this.publicGetProvisioningTradingPairs"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bittrade",
+      "adapterId": "bittrade",
+      "apiHosts": ["api-cloud.bittrade.co.jp"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bittrade.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetOrderMatchresults",
+        "this.publicGetCommonSymbols"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "woox",
+      "adapterId": "woo",
+      "apiHosts": ["api-pub.woox.io", "api.woox.io"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/woo.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.v3PrivateGetTradeTransactionHistory",
+        "this.v3PublicGetInstruments"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "digifinex",
+      "adapterId": "digifinex",
+      "apiHosts": ["openapi.digifinex.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/digifinex.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateSpotGetMarginMytrades",
+        "this.privateSpotGetSpotMytrades",
+        "this.privateSwapGetTradeHistoryTrades"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "bullish",
+      "adapterId": "bullish",
+      "apiHosts": ["api.exchange.bullish.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bullish.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetV1HistoryTrades",
+        "this.privateGetV1TradesClientOrderIdClientOrderId",
+        "this.publicGetV1Markets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "foxbit",
+      "adapterId": "foxbit",
+      "apiHosts": ["api.foxbit.com.br", "metadata-v2.foxbit.com.br"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/foxbit.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.v3PrivateGetTrades",
+        "this.v3PublicGetMarkets"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "hitbtc",
+      "adapterId": "hitbtc",
+      "apiHosts": ["api.hitbtc.com"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/hitbtc.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": [
+        "this.privateGetFuturesHistoryTrade",
+        "this.privateGetMarginHistoryTrade",
+        "this.privateGetSpotHistoryTrade",
+        "this.publicGetPublicSymbol"
+      ],
+      "indirectCallsRequireRuntimeGuard": true
+    },
+    {
+      "exchangeId": "btc-markets",
+      "adapterId": "btcmarkets",
+      "apiHosts": ["api.btcmarkets.net"],
+      "source": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/btcmarkets.ts",
+      "operations": ["loadMarkets", "fetchMyTrades"],
+      "directImplicitCalls": ["this.privateGetTrades", "this.publicGetMarkets", "this.privateGetOrder"],
+      "indirectCallsRequireRuntimeGuard": true
+    }
+  ]
+}

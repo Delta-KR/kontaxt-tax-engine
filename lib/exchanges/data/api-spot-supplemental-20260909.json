@@ -1,0 +1,856 @@
+{
+  "source": {
+    "kind": "ccxt-api-supplemental",
+    "library": "ccxt",
+    "libraryVersion": "4.5.78",
+    "checkedAt": "2026-09-09T14:03:50.991Z",
+    "provenance": "Pinned CJS constructors and method source, synthetic private dispatch interception, credential-free public market definitions. No personal account test.",
+    "excluded": [
+      {
+        "adapterId": "alpaca",
+        "name": "Alpaca",
+        "reason": "broker",
+        "credentials": [
+          "apiKey",
+          "secret"
+        ]
+      },
+      {
+        "adapterId": "aster",
+        "name": "Aster",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey"
+        ]
+      },
+      {
+        "adapterId": "bybiteu",
+        "name": "Bybit EU",
+        "reason": "regional-broker-flow-only",
+        "credentials": [
+          "apiKey",
+          "secret"
+        ]
+      },
+      {
+        "adapterId": "derive",
+        "name": "Derive",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey",
+          "walletAddress"
+        ]
+      },
+      {
+        "adapterId": "extended",
+        "name": "Extended",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "apiKey",
+          "privateKey"
+        ]
+      },
+      {
+        "adapterId": "hyperliquid",
+        "name": "Hyperliquid",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey",
+          "walletAddress"
+        ]
+      },
+      {
+        "adapterId": "lighter",
+        "name": "Lighter",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey"
+        ]
+      },
+      {
+        "adapterId": "nado",
+        "name": "Nado",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey",
+          "walletAddress"
+        ]
+      },
+      {
+        "adapterId": "ndax",
+        "name": "NDAX",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "apiKey",
+          "secret",
+          "uid",
+          "login",
+          "password"
+        ]
+      },
+      {
+        "adapterId": "pacifica",
+        "name": "Pacifica",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "privateKey"
+        ]
+      },
+      {
+        "adapterId": "revolutx",
+        "name": "Revolut X",
+        "reason": "unsupported-credentials",
+        "credentials": [
+          "apiKey",
+          "privateKey"
+        ]
+      },
+      {
+        "adapterId": "zebpay",
+        "name": "Zebpay",
+        "reason": "spot-fetch-my-trades-not-supported",
+        "credentials": [
+          "apiKey",
+          "secret"
+        ]
+      }
+    ]
+  },
+  "exchanges": {
+    "bequant": {
+      "name": "BEQUANT Global Exchange",
+      "exportName": "BEQUANT Global Exchange",
+      "aliases": [
+        "Bequant Global"
+      ],
+      "website": "https://bequant.io",
+      "docs": [
+        "https://api.bequant.io/"
+      ],
+      "adapterId": "bequant",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.bequant.io"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.bequant.io",
+        "path": "/api/3/spot/history/trade",
+        "queryKeys": [
+          "symbol",
+          "limit",
+          "from"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bequant.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 151,
+        "spotCount": 151,
+        "activeSpotCount": 151
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "bit2c": {
+      "name": "Bit2C",
+      "exportName": "Bit2C",
+      "aliases": [],
+      "website": "https://www.bit2c.co.il",
+      "docs": [
+        "https://www.bit2c.co.il/home/api",
+        "https://github.com/OferE/bit2c"
+      ],
+      "adapterId": "bit2c",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "bit2c.co.il"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "bit2c.co.il",
+        "path": "/Order/OrderHistory",
+        "queryKeys": [
+          "nonce",
+          "take",
+          "toTime",
+          "fromTime",
+          "pair"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bit2c.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 4,
+        "spotCount": 4,
+        "activeSpotCount": 4
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "Market definitions are shipped by the library, not refreshed from a public listing endpoint."
+      ]
+    },
+    "bitbns": {
+      "name": "Bitbns",
+      "exportName": "Bitbns",
+      "aliases": [],
+      "website": "https://bitbns.com",
+      "docs": [
+        "https://bitbns.com/trade/#/api-trading/"
+      ],
+      "adapterId": "bitbns",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.bitbns.com",
+        "bitbns.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "POST",
+        "host": "api.bitbns.com",
+        "path": "/api/trade/v1/listExecutedOrders/BTCUSDT",
+        "queryKeys": []
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitbns.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 224,
+        "spotCount": 224,
+        "activeSpotCount": 224
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "bit-team": {
+      "name": "BIT.TEAM",
+      "exportName": "BIT.TEAM",
+      "aliases": [],
+      "website": "https://bit.team/",
+      "docs": [
+        "https://bit.team/trade/api/documentation"
+      ],
+      "adapterId": "bitteam",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "bit.team",
+        "history.bit.team"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "bit.team",
+        "path": "/trade/api/ccxt/tradesOfUser",
+        "queryKeys": [
+          "pairId",
+          "limit"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/bitteam.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 41,
+        "spotCount": 41,
+        "activeSpotCount": 12
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "blockchain-com-exchange": {
+      "name": "Blockchain.com Exchange",
+      "exportName": "Blockchain.com Exchange",
+      "aliases": [],
+      "website": "https://blockchain.com",
+      "docs": [
+        "https://api.blockchain.com/v3"
+      ],
+      "adapterId": "blockchaincom",
+      "credentials": [
+        "secret"
+      ],
+      "apiHosts": [
+        "api.blockchain.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.blockchain.com",
+        "path": "/v3/exchange/fills",
+        "queryKeys": [
+          "limit",
+          "symbol"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/blockchaincom.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 194,
+        "spotCount": 194,
+        "activeSpotCount": 60
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "coinbase-advanced": {
+      "name": "Coinbase Advanced",
+      "exportName": "Coinbase Advanced",
+      "aliases": [
+        "Coinbase Advanced Trade",
+        "Coinbase CDP"
+      ],
+      "website": "https://www.coinbase.com",
+      "docs": [
+        "https://docs.cdp.coinbase.com/coinbase-app/introduction/welcome",
+        "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/api-reference"
+      ],
+      "adapterId": "coinbase",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.coinbase.com"
+      ],
+      "secretFormat": "api-ec-pem",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.coinbase.com",
+        "path": "/api/v3/brokerage/orders/historical/fills",
+        "queryKeys": [
+          "product_id",
+          "limit",
+          "start_sequence_timestamp"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinbase.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 1162,
+        "spotCount": 931,
+        "activeSpotCount": 923
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "coinbase-international": {
+      "name": "Coinbase International",
+      "exportName": "Coinbase International",
+      "aliases": [],
+      "website": "https://international.coinbase.com",
+      "docs": [
+        "https://docs.cloud.coinbase.com/intx/docs"
+      ],
+      "adapterId": "coinbaseinternational",
+      "credentials": [
+        "apiKey",
+        "secret",
+        "password"
+      ],
+      "apiHosts": [
+        "api.international.coinbase.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.international.coinbase.com",
+        "path": "/api/v1/portfolios/fills",
+        "queryKeys": [
+          "result_offset",
+          "result_limit",
+          "time_from"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinbaseinternational.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 310,
+        "spotCount": 46,
+        "activeSpotCount": 18
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "API page spans portfolios; library filters the requested instrument after receiving the page. Other instruments can consume the first-page limit."
+      ]
+    },
+    "coinmate": {
+      "name": "CoinMate",
+      "exportName": "CoinMate",
+      "aliases": [],
+      "website": "https://coinmate.io",
+      "docs": [
+        "https://coinmate.docs.apiary.io",
+        "https://coinmate.io/developers"
+      ],
+      "adapterId": "coinmate",
+      "credentials": [
+        "apiKey",
+        "secret",
+        "uid"
+      ],
+      "apiHosts": [
+        "coinmate.io"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "POST",
+        "host": "coinmate.io",
+        "path": "/api/tradeHistory",
+        "queryKeys": []
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinmate.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 15,
+        "spotCount": 15,
+        "activeSpotCount": 15
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "coins-ph": {
+      "name": "Coins.ph",
+      "exportName": "Coins.ph",
+      "aliases": [],
+      "website": "https://coins.ph/",
+      "docs": [
+        "https://coins-docs.github.io/rest-api"
+      ],
+      "adapterId": "coinsph",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.pro.coins.ph"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.pro.coins.ph",
+        "path": "/openapi/v1/myTrades",
+        "queryKeys": [
+          "symbol",
+          "startTime",
+          "limit",
+          "timestamp",
+          "signature"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinsph.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 184,
+        "spotCount": 184,
+        "activeSpotCount": 71
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "coinspot": {
+      "name": "CoinSpot",
+      "exportName": "CoinSpot",
+      "aliases": [],
+      "website": "https://www.coinspot.com.au",
+      "docs": [
+        "https://www.coinspot.com.au/api"
+      ],
+      "adapterId": "coinspot",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "www.coinspot.com.au"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "POST",
+        "host": "www.coinspot.com.au",
+        "path": "/api/ro/my/transactions",
+        "queryKeys": []
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/coinspot.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 17,
+        "spotCount": 17,
+        "activeSpotCount": 17
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "Market definitions are shipped by the library, not refreshed from a public listing endpoint."
+      ]
+    },
+    "delta-exchange": {
+      "name": "Delta Exchange",
+      "exportName": "Delta Exchange",
+      "aliases": [],
+      "website": "https://global.delta.exchange",
+      "docs": [
+        "https://docs.delta.exchange/#spot-trading"
+      ],
+      "adapterId": "delta",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.delta.exchange"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.delta.exchange",
+        "path": "/v2/fills",
+        "queryKeys": [
+          "product_ids",
+          "start_time",
+          "page_size"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/delta.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 272,
+        "spotCount": 6,
+        "activeSpotCount": 6
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "Provider is Delta Global (api.delta.exchange). India API keys and hosts are separate. Shared documentation contains India examples."
+      ]
+    },
+    "deribit": {
+      "name": "Deribit",
+      "exportName": "Deribit",
+      "aliases": [],
+      "website": "https://www.deribit.com",
+      "docs": [
+        "https://docs.deribit.com"
+      ],
+      "adapterId": "deribit",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "www.deribit.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "www.deribit.com",
+        "path": "/api/v2/private/get_user_trades_by_instrument_and_time",
+        "queryKeys": [
+          "include_old",
+          "count",
+          "instrument_name",
+          "start_timestamp"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/deribit.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 19,
+        "spotCount": 19,
+        "activeSpotCount": 19,
+        "fixedMarketParams": {
+          "kind": "spot"
+        }
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "Market discovery uses fixed kind=spot to avoid downloading the full derivatives list."
+      ]
+    },
+    "fmfw-io": {
+      "name": "FMFW.io",
+      "exportName": "FMFW.io",
+      "aliases": [],
+      "website": "https://fmfw.io",
+      "docs": [
+        "https://api.fmfw.io/"
+      ],
+      "adapterId": "fmfwio",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.fmfw.io"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.fmfw.io",
+        "path": "/api/3/spot/history/trade",
+        "queryKeys": [
+          "symbol",
+          "limit",
+          "from"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/fmfwio.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 646,
+        "spotCount": 622,
+        "activeSpotCount": 622
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "gate-eu": {
+      "name": "Gate EU",
+      "exportName": "Gate EU",
+      "aliases": [],
+      "website": "https://www.gate.com",
+      "docs": [
+        "https://www.gate.com/docs/developers/apiv4/en"
+      ],
+      "adapterId": "gateeu",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.gateeu.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.gateeu.com",
+        "path": "/api/v4/spot/my_trades",
+        "queryKeys": [
+          "currency_pair",
+          "account",
+          "limit",
+          "from"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/gateeu.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 366,
+        "spotCount": 366,
+        "activeSpotCount": 366
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified.",
+        "Regional API uses the dedicated pinned Gate EU constructor and api.gateeu.com. Parent-brand website and documentation are inherited; global API keys are not interchangeable."
+      ]
+    },
+    "hollaex": {
+      "name": "HollaEx",
+      "exportName": "HollaEx",
+      "aliases": [],
+      "website": "https://hollaex.com",
+      "docs": [
+        "https://apidocs.hollaex.com"
+      ],
+      "adapterId": "hollaex",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.hollaex.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.hollaex.com",
+        "path": "/v2/user/trades",
+        "queryKeys": [
+          "symbol",
+          "limit",
+          "start_date"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/hollaex.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 41,
+        "spotCount": 41,
+        "activeSpotCount": 41
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "independent-reserve": {
+      "name": "Independent Reserve",
+      "exportName": "Independent Reserve",
+      "aliases": [],
+      "website": "https://www.independentreserve.com",
+      "docs": [
+        "https://www.independentreserve.com/API"
+      ],
+      "adapterId": "independentreserve",
+      "credentials": [
+        "apiKey",
+        "secret"
+      ],
+      "apiHosts": [
+        "api.independentreserve.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "POST",
+        "host": "api.independentreserve.com",
+        "path": "/Private/GetTrades",
+        "queryKeys": []
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/independentreserve.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 168,
+        "spotCount": 168,
+        "activeSpotCount": 168
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "okx-eea": {
+      "name": "OKX EEA",
+      "exportName": "OKX EEA",
+      "aliases": [
+        "MyOKX (EEA)"
+      ],
+      "website": "https://my.okx.com",
+      "docs": [
+        "https://my.okx.com/docs-v5/en/#overview"
+      ],
+      "adapterId": "myokx",
+      "credentials": [
+        "apiKey",
+        "secret",
+        "password"
+      ],
+      "apiHosts": [
+        "eea.okx.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "eea.okx.com",
+        "path": "/api/v5/trade/fills-history",
+        "queryKeys": [
+          "instId",
+          "begin",
+          "instType"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/myokx.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 1891,
+        "spotCount": 1416,
+        "activeSpotCount": 1416
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "okx-us": {
+      "name": "OKX US",
+      "exportName": "OKX US",
+      "aliases": [
+        "OKX (US)"
+      ],
+      "website": "https://app.okx.com",
+      "docs": [
+        "https://app.okx.com/docs-v5/en/#overview"
+      ],
+      "adapterId": "okxus",
+      "credentials": [
+        "apiKey",
+        "secret",
+        "password"
+      ],
+      "apiHosts": [
+        "us.okx.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "us.okx.com",
+        "path": "/api/v5/trade/fills-history",
+        "queryKeys": [
+          "instId",
+          "begin",
+          "instType"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/okxus.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 1416,
+        "spotCount": 1416,
+        "activeSpotCount": 1416
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    },
+    "one-trading": {
+      "name": "One Trading",
+      "exportName": "One Trading",
+      "aliases": [],
+      "website": "https://onetrading.com/",
+      "docs": [
+        "https://docs.onetrading.com"
+      ],
+      "adapterId": "onetrading",
+      "credentials": [
+        "apiKey"
+      ],
+      "apiHosts": [
+        "api.onetrading.com"
+      ],
+      "secretFormat": "opaque",
+      "privateReadEndpoint": {
+        "method": "GET",
+        "host": "api.onetrading.com",
+        "path": "/fast/v1/account/trades",
+        "queryKeys": [
+          "instrument_code",
+          "from",
+          "max_page_size"
+        ]
+      },
+      "adapterSource": "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/onetrading.ts",
+      "publicMarketEvidence": {
+        "status": "markets-read",
+        "marketCount": 32,
+        "spotCount": 28,
+        "activeSpotCount": 15
+      },
+      "limitations": [
+        "Single bounded page; account permission scope, complete history and economic normalization remain unverified."
+      ]
+    }
+  }
+}

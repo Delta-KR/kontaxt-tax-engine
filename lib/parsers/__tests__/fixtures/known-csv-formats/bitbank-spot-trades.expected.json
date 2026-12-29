@@ -1,0 +1,101 @@
+{
+  "userInput": {
+    "accountLabel": "synthetic-main",
+    "timezone": "+09:00",
+    "pair": {
+      "mode": "separated",
+      "column": "通貨ペア",
+      "separator": "_",
+      "order": "base-quote"
+    },
+    "constants": {
+      "feeCurrency": "JPY"
+    }
+  },
+  "transactions": [
+    {
+      "type": "BUY",
+      "coin": "BTC",
+      "quoteCurrency": "JPY",
+      "amount": 0.01,
+      "pricePerUnit": 9000000,
+      "total": 90000,
+      "fee": 9,
+      "feeCurrency": "JPY",
+      "date": "2026-09-01T00:00:00.123Z",
+      "tradeId": "40000001"
+    },
+    {
+      "type": "SELL",
+      "coin": "BTC",
+      "quoteCurrency": "JPY",
+      "amount": 0.005,
+      "pricePerUnit": 9100000,
+      "total": 45500,
+      "fee": 5.46,
+      "feeCurrency": "JPY",
+      "date": "2026-09-01T01:30:00.000Z",
+      "tradeId": "40000002"
+    },
+    {
+      "type": "BUY",
+      "coin": "ETH",
+      "quoteCurrency": "JPY",
+      "amount": 0.5,
+      "pricePerUnit": 400000,
+      "total": 200000,
+      "fee": 0,
+      "feeCurrency": "JPY",
+      "date": "2026-09-02T03:00:00.500Z",
+      "tradeId": "40000003"
+    },
+    {
+      "type": "SELL",
+      "coin": "ETH",
+      "quoteCurrency": "JPY",
+      "amount": 0.2,
+      "pricePerUnit": 410000,
+      "total": 82000,
+      "fee": 9.84,
+      "feeCurrency": "JPY",
+      "date": "2026-09-05T06:00:00.250Z",
+      "tradeId": "40000002"
+    },
+    {
+      "type": "BUY",
+      "coin": "XRP",
+      "quoteCurrency": "JPY",
+      "amount": 1000,
+      "pricePerUnit": 80,
+      "total": 80000,
+      "fee": 48,
+      "feeCurrency": "JPY",
+      "date": "2026-12-31T14:59:59.999Z",
+      "tradeId": "40000007"
+    },
+    {
+      "type": "SELL",
+      "coin": "XRP",
+      "quoteCurrency": "JPY",
+      "amount": 500,
+      "pricePerUnit": 85,
+      "total": 42500,
+      "fee": 25.5,
+      "feeCurrency": "JPY",
+      "date": "2026-12-31T15:00:00.000Z",
+      "tradeId": "40000008"
+    },
+    {
+      "type": "SELL",
+      "coin": "ETH",
+      "quoteCurrency": "JPY",
+      "amount": 0.3,
+      "pricePerUnit": 420000,
+      "total": 126000,
+      "fee": 12.6,
+      "feeCurrency": "JPY",
+      "date": "2026-09-06T23:00:00.000Z",
+      "tradeId": "40000009"
+    }
+  ]
+}

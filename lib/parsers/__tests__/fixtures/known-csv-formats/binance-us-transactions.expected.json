@@ -1,0 +1,88 @@
+{
+  "userInput": {
+    "accountLabel": "synthetic-main",
+    "timezone": "UTC",
+    "columns": {
+      "total": "Realized Amount for Quote Asset"
+    }
+  },
+  "transactions": [
+    {
+      "type": "BUY",
+      "coin": "BTC",
+      "quoteCurrency": "USDT",
+      "amount": 0.01,
+      "pricePerUnit": 60000,
+      "total": 600,
+      "fee": 0.0015,
+      "feeCurrency": "BNB",
+      "date": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "BTC",
+      "quoteCurrency": "USDT",
+      "amount": 0.005,
+      "pricePerUnit": 61000,
+      "total": 305,
+      "fee": 0.305,
+      "feeCurrency": "USDT",
+      "date": "2026-09-01T01:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "ETH",
+      "quoteCurrency": "USD",
+      "amount": 0.5,
+      "pricePerUnit": 2500,
+      "total": 1250,
+      "fee": 0,
+      "feeCurrency": "ETH",
+      "date": "2026-09-02T02:30:00.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "ETH",
+      "quoteCurrency": "BTC",
+      "amount": 0.2,
+      "pricePerUnit": 0.04,
+      "total": 0.008,
+      "fee": 0.000008,
+      "feeCurrency": "BTC",
+      "date": "2026-09-03T03:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "SOL",
+      "quoteCurrency": "USDT",
+      "amount": 3,
+      "pricePerUnit": 150,
+      "total": 450,
+      "fee": 0.003,
+      "feeCurrency": "SOL",
+      "date": "2026-12-31T23:59:59.000Z"
+    },
+    {
+      "type": "SELL",
+      "coin": "SOL",
+      "quoteCurrency": "USDT",
+      "amount": 1,
+      "pricePerUnit": 151,
+      "total": 151,
+      "fee": 0.151,
+      "feeCurrency": "USDT",
+      "date": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "BUY",
+      "coin": "BTC",
+      "quoteCurrency": "USD",
+      "amount": 0.0001,
+      "pricePerUnit": 59000,
+      "total": 5.9,
+      "fee": 0.0059,
+      "feeCurrency": "USD",
+      "date": "2026-09-04T04:00:00.000Z"
+    }
+  ]
+}

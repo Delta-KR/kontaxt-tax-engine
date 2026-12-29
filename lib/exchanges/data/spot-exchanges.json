@@ -1,0 +1,302 @@
+{
+  "astralx": {
+    "name": "AstralX"
+  },
+  "azbit": {
+    "name": "Azbit"
+  },
+  "backpack-exchange": {
+    "name": "Backpack Exchange"
+  },
+  "biconomy": {
+    "name": "Biconomy.com"
+  },
+  "bifinance-exchange": {
+    "name": "BiFinance"
+  },
+  "bigone": {
+    "name": "BigONE"
+  },
+  "binance": {
+    "name": "Binance"
+  },
+  "binance-th": {
+    "name": "Binance TH"
+  },
+  "binance-tr": {
+    "name": "Binance TR"
+  },
+  "binance-us": {
+    "name": "Binance.US"
+  },
+  "bingx": {
+    "name": "BingX"
+  },
+  "bit2me": {
+    "name": "Bit2Me"
+  },
+  "bitbank": {
+    "name": "Bitbank"
+  },
+  "bitbase-com": {
+    "name": "Bitbase"
+  },
+  "bitfinex": {
+    "name": "Bitfinex"
+  },
+  "bitflyer": {
+    "name": "bitFlyer"
+  },
+  "bitget": {
+    "name": "Bitget"
+  },
+  "bithumb": {
+    "name": "Bithumb"
+  },
+  "bitkub": {
+    "name": "Bitkub"
+  },
+  "bitmex": {
+    "name": "BitMEX"
+  },
+  "bitopro": {
+    "name": "BitoPro"
+  },
+  "bitrue": {
+    "name": "Bitrue"
+  },
+  "bitso": {
+    "name": "Bitso"
+  },
+  "bitstamp": {
+    "name": "Bitstamp by Robinhood"
+  },
+  "bittrade": {
+    "name": "BitTrade"
+  },
+  "bitunix": {
+    "name": "Bitunix"
+  },
+  "bitvavo": {
+    "name": "Bitvavo"
+  },
+  "blofin": {
+    "name": "BloFin"
+  },
+  "btc-markets": {
+    "name": "BTC Markets"
+  },
+  "btcc": {
+    "name": "BTCC"
+  },
+  "btcturk-kripto": {
+    "name": "BtcTurk | Kripto"
+  },
+  "btse": {
+    "name": "BTSE"
+  },
+  "bullish": {
+    "name": "Bullish"
+  },
+  "bvox": {
+    "name": "BVOX"
+  },
+  "bybit": {
+    "name": "Bybit"
+  },
+  "c-patex": {
+    "name": "C-Patex"
+  },
+  "cex-io": {
+    "name": "CEX.IO"
+  },
+  "coinbase-exchange": {
+    "name": "Coinbase Exchange"
+  },
+  "coincheck": {
+    "name": "Coincheck"
+  },
+  "coinchief": {
+    "name": "CoinChief"
+  },
+  "coinex": {
+    "name": "CoinEx"
+  },
+  "coinone": {
+    "name": "Coinone"
+  },
+  "coinstore": {
+    "name": "Coinstore"
+  },
+  "coinup-io": {
+    "name": "CoinUp.io"
+  },
+  "coinw": {
+    "name": "CoinW"
+  },
+  "crypfine": {
+    "name": "CrypFine"
+  },
+  "crypto-com-exchange": {
+    "name": "Crypto.com Exchange"
+  },
+  "deepcoin": {
+    "name": "Deepcoin"
+  },
+  "dex-trade": {
+    "name": "Dex-Trade"
+  },
+  "digifinex": {
+    "name": "DigiFinex"
+  },
+  "echobit": {
+    "name": "Echobit"
+  },
+  "exmo": {
+    "name": "EXMO"
+  },
+  "fameex": {
+    "name": "FameEX"
+  },
+  "foxbit": {
+    "name": "Foxbit"
+  },
+  "gate": {
+    "name": "Gate"
+  },
+  "gemini": {
+    "name": "Gemini"
+  },
+  "hashkey-exchange": {
+    "name": "HashKey Exchange"
+  },
+  "hashkey-global": {
+    "name": "HashKey Global"
+  },
+  "hibt": {
+    "name": "Hibt"
+  },
+  "hitbtc": {
+    "name": "HitBTC"
+  },
+  "hotcoin-global": {
+    "name": "Hotcoin"
+  },
+  "htx": {
+    "name": "HTX"
+  },
+  "indodax": {
+    "name": "Indodax"
+  },
+  "kcex": {
+    "name": "KCEX"
+  },
+  "koinbay": {
+    "name": "Koinbay"
+  },
+  "korbit": {
+    "name": "Korbit"
+  },
+  "kraken": {
+    "name": "Kraken"
+  },
+  "kucoin": {
+    "name": "KuCoin"
+  },
+  "latoken": {
+    "name": "LATOKEN"
+  },
+  "lbank": {
+    "name": "LBank"
+  },
+  "luno": {
+    "name": "Luno"
+  },
+  "max-exchange": {
+    "name": "MAX Exchange"
+  },
+  "mercado-bitcoin": {
+    "name": "Mercado Bitcoin"
+  },
+  "mexc": {
+    "name": "MEXC"
+  },
+  "mgbx": {
+    "name": "MGBX"
+  },
+  "okcoin-japan": {
+    "name": "OKJ"
+  },
+  "okx": {
+    "name": "OKX"
+  },
+  "orangex": {
+    "name": "OrangeX"
+  },
+  "ourbit": {
+    "name": "Ourbit"
+  },
+  "p2b": {
+    "name": "P2B"
+  },
+  "paribu": {
+    "name": "Paribu"
+  },
+  "phemex": {
+    "name": "Phemex"
+  },
+  "pionex": {
+    "name": "Pionex"
+  },
+  "pointpay": {
+    "name": "PointPay"
+  },
+  "poloniex": {
+    "name": "Poloniex"
+  },
+  "secondbtc": {
+    "name": "SecondBTC"
+  },
+  "tapbit": {
+    "name": "Tapbit"
+  },
+  "tokocrypto": {
+    "name": "Tokocrypto"
+  },
+  "toobit": {
+    "name": "Toobit"
+  },
+  "upbit": {
+    "name": "Upbit"
+  },
+  "uzx": {
+    "name": "UZX"
+  },
+  "voox-exchange": {
+    "name": "x.me Exchange"
+  },
+  "websea": {
+    "name": "Websea"
+  },
+  "weex": {
+    "name": "WEEX"
+  },
+  "whitebit": {
+    "name": "WhiteBIT"
+  },
+  "woox": {
+    "name": "WOO X"
+  },
+  "xt": {
+    "name": "XT.COM"
+  },
+  "yubit": {
+    "name": "YUBIT"
+  },
+  "zaif": {
+    "name": "Zaif"
+  },
+  "zoomex": {
+    "name": "Zoomex"
+  }
+}

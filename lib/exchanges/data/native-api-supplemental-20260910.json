@@ -1,0 +1,76 @@
+{
+  "source": {
+    "checkedAt": "2026-09-10",
+    "kind": "official-private-spot-api",
+    "validation": "Official API schema and synthetic authenticated dispatch; no live personal account reconciliation.",
+    "expandedAt": "2026-09-28"
+  },
+  "exchanges": {
+    "gopax": {
+      "name": "GOPAX",
+      "exportName": "GOPAX",
+      "website": "https://www.gopax.co.kr",
+      "aliases": ["고팍스", "Gopax"],
+      "sources": ["https://gopax.github.io/API/#c3c0208b04", "https://gopax.github.io/API/#ce7156229f"],
+      "checkedAt": "2026-09-28"
+    },
+    "revolutx": {
+      "name": "Revolut X",
+      "exportName": "Revolut X",
+      "website": "https://exchange.revolut.com",
+      "aliases": [
+        "RevolutX",
+        "Revolut X Exchange",
+        "레볼루트 X",
+        "레볼루트엑스"
+      ],
+      "sources": [
+        "https://developer.revolut.com/docs/api/revolut-x-crypto-exchange.yml",
+        "https://help.revolut.com/help/wealth/cryptocurrencies/crypto-exchange/api-trading/question-what-api-does-revolut-x-provide/"
+      ]
+    },
+    "zebpay": {
+      "name": "ZebPay",
+      "exportName": "ZebPay",
+      "website": "https://zebpay.com",
+      "aliases": [
+        "Zebpay",
+        "젭페이",
+        "제브페이"
+      ],
+      "sources": [
+        "https://github.com/zebpay/zebpay-api-references/blob/526bf1f5652a6e0b010140bc3df91f61285fd7a5/spot/api-reference/getting-started.md",
+        "https://github.com/zebpay/zebpay-api-references/blob/526bf1f5652a6e0b010140bc3df91f61285fd7a5/spot/api-reference/private-endpoints.md"
+      ],
+      "checkedAt": "2026-09-15"
+    },
+    "paymium": {
+      "name": "Paymium",
+      "exportName": "Paymium",
+      "website": "https://paymium.com",
+      "aliases": [
+        "페이미엄",
+        "페이미움"
+      ],
+      "sources": [
+        "https://paymium.github.io/api-documentation/"
+      ],
+      "checkedAt": "2026-09-15"
+    },
+    "ndax": {
+      "name": "NDAX",
+      "exportName": "NDAX",
+      "website": "https://ndax.io",
+      "aliases": [
+        "Ndax",
+        "엔닥스"
+      ],
+      "sources": [
+        "https://apidoc.ndax.io/#getaccounttrades",
+        "https://ndax.io/en/support/api_access_and_developer_tools/api-comprehensive-guide",
+        "https://github.com/ccxt/ccxt/blob/v4.5.78/ts/src/ndax.ts"
+      ],
+      "checkedAt": "2026-09-15"
+    }
+  }
+}
